@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://verdant-restaurant.netlify.app/sitemap.xml
+Sitemap: https://verdant-restaurant-xi.vercel.app/sitemap.xml
