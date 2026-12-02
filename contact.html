@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Contact — Verdant Kitchen</title>
+  <meta name="description" content="Get in touch with Verdant Kitchen — questions, feedback and enquiries.">
+  <meta name="theme-color" content="#1f3a2e">
+  <meta property="og:image" content="https://www.example.com/assets/img/photo-1504674900247-0877df9cc836-w1200.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <section class="page-hero">
+    <img src="assets/img/photo-1517248135467-4c7edcad34c4-w1800.webp" alt="">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1>We'd love to hear from you.</h1>
+      <p>Questions, feedback or anything else — send us a message.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container form-wrap">
+      <div class="reveal">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Say hello.</h2>
+        <p class="lead">For catering requests, please use the <a href="catering.html#request">catering form</a>.</p>
+        <ul class="contact-list">
+          <li><strong>Phone</strong>(555) 214-7788</li>
+          <li><strong>Email</strong>hello@verdantkitchen.com</li>
+          <li><strong>Head office</strong>214 Market Street, Downtown</li>
+        </ul>
+      </div>
+      <form class="form reveal reveal-d1" data-form="contact">
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" required autocomplete="name"><span class="err"></span></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"><span class="err"></span></div>
+        <div class="field full"><label for="f-topic">Topic</label><select id="f-topic" name="topic" required><option value="">Choose…</option><option>General question</option><option>Feedback</option><option>Order issue</option><option>Partnership</option></select><span class="err"></span></div>
+        <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea><span class="err"></span></div>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/order-agent.js"></script>
+</body>
+</html>

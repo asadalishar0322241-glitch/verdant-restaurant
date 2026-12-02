@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Menu — Verdant Kitchen</title>
+  <meta name="description" content="Explore our menu of seasonal bowls, salads, plates and drinks, made fresh every day.">
+  <meta name="theme-color" content="#1f3a2e">
+  <meta property="og:image" content="https://www.example.com/assets/img/photo-1504674900247-0877df9cc836-w1200.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <section class="page-hero">
+    <img src="assets/img/photo-1546069901-ba9599a7e63c-w1800.webp" alt="">
+    <div class="container">
+      <span class="eyebrow">Our menu</span>
+      <h1>Made fresh, every single day.</h1>
+      <p>Seasonal ingredients, bold flavours and plenty of options for every diet.</p>
+    </div>
+  </section>
+
+  <nav class="menu-tabs" aria-label="Menu categories">
+    <div class="container">
+      <a href="#bowls">Bowls</a><a href="#salads">Salads</a><a href="#plates">Plates</a><a href="#drinks">Drinks</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="diet-filter" role="group" aria-label="Filter by diet">
+      <span>Filter:</span>
+      <button type="button" data-diet="" aria-pressed="true">All</button>
+      <button type="button" data-diet="Vegan" aria-pressed="false">Vegan</button>
+      <button type="button" data-diet="Vegetarian" aria-pressed="false">Vegetarian</button>
+      <button type="button" data-diet="Gluten-free" aria-pressed="false">Gluten-free</button>
+      <button type="button" data-diet="High protein" aria-pressed="false">High protein</button>
+    </div>
+    <p class="no-results" hidden>No dishes match this filter yet.</p>
+
+    <section class="menu-cat" id="bowls" style="padding-top:2.5rem">
+      <h2>Bowls</h2>
+      <p>Warm grains, roasted vegetables and house-made sauces, built to fill you up.</p>
+      <div class="menu-list">
+        <article class="menu-item reveal"><img src="assets/img/photo-1546069901-ba9599a7e63c-w200.webp" alt="Harvest bowl" loading="lazy"><div><h3><span>Harvest Bowl</span><span>$13.50</span></h3><p>Roasted sweet potato, kale, quinoa, chickpeas, feta and lemon-tahini.</p><div class="tags"><span class="tag">Vegetarian</span></div></div></article>
+        <article class="menu-item reveal"><img src="assets/img/photo-1540189549336-e6e99c3679fe-w200.webp" alt="Chicken shawarma bowl" loading="lazy"><div><h3><span>Chicken Shawarma Bowl</span><span>$14.95</span></h3><p>Spiced chicken, turmeric rice, cucumber, pickled onion and garlic sauce.</p><div class="tags"><span class="tag">High protein</span></div></div></article>
+        <article class="menu-item reveal"><img src="assets/img/photo-1504674900247-0877df9cc836-w200.webp" alt="Steak and chimichurri bowl" loading="lazy"><div><h3><span>Steak &amp; Chimichurri</span><span>$16.50</span></h3><p>Grilled steak, charred corn, black beans, brown rice and chimichurri.</p><div class="tags"><span class="tag">Gluten-free</span></div></div></article>
+        <article class="menu-item reveal"><img src="assets/img/photo-1490645935967-10de6ba17061-w200.webp" alt="Green goddess bowl" loading="lazy"><div><h3><span>Green Goddess</span><span>$12.95</span></h3><p>Broccoli, avocado, edamame, brown rice, herbs and green goddess dressing.</p><div class="tags"><span class="tag">Vegan</span><span class="tag">Gluten-free</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="menu-cat" id="salads">
+      <h2>Salads</h2>
+      <p>Crisp greens, seasonal toppings and dressings made fresh every morning.</p>
+      <div class="menu-list">
+        <article class="menu-item reveal"><img src="assets/img/photo-1490645935967-10de6ba17061-w200-left.webp" alt="Crunchy kale Caesar" loading="lazy"><div><h3><span>Kale Caesar</span><span>$11.95</span></h3><p>Shredded kale, parmesan, sourdough crumbs and lemon Caesar dressing.</p><div class="tags"><span class="tag">Vegetarian</span></div></div></article>
+        <article class="menu-item reveal"><img src="assets/img/photo-1546069901-ba9599a7e63c-w200-top.webp" alt="Mediterranean salad" loading="lazy"><div><h3><span>Mediterranean Crunch</span><span>$12.50</span></h3><p>Romaine, cucumber, tomato, olives, feta, falafel and herb vinaigrette.</p><div class="tags"><span class="tag">Vegetarian</span></div></div></article>
+        <article class="menu-item reveal"><img src="assets/img/photo-1540189549336-e6e99c3679fe-w200-bottom.webp" alt="Spicy chicken salad" loading="lazy"><div><h3><span>Spicy Chicken Cobb</span><span>$14.50</span></h3><p>Chipotle chicken, egg, avocado, corn, cheddar and ranch.</p><div class="tags"><span class="tag">High protein</span></div></div></article>
+        <article class="menu-item reveal"><img src="assets/img/photo-1504674900247-0877df9cc836-w200-right.webp" alt="Beet and citrus salad" loading="lazy"><div><h3><span>Beet &amp; Citrus</span><span>$11.50</span></h3><p>Roasted beets, orange, arugula, toasted walnuts and maple vinaigrette.</p><div class="tags"><span class="tag">Vegan</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="menu-cat" id="plates">
+      <h2>Plates</h2>
+      <p>Hearty proteins with two seasonal sides — a proper sit-down meal.</p>
+      <div class="menu-list">
+        <article class="menu-item reveal"><img src="assets/img/photo-1467003909585-2f8a72700288-w200.webp" alt="Roasted salmon plate" loading="lazy"><div><h3><span>Roasted Salmon</span><span>$18.95</span></h3><p>Herb-crusted salmon with lemon greens and crispy potatoes.</p><div class="tags"><span class="tag">Gluten-free</span></div></div></article>
+        <article class="menu-item reveal"><img src="assets/img/photo-1414235077428-338989a2e8c0-w200.webp" alt="Half roast chicken plate" loading="lazy"><div><h3><span>Half Roast Chicken</span><span>$17.50</span></h3><p>Slow-roasted chicken, charred broccolini and garlic mash.</p><div class="tags"><span class="tag">High protein</span></div></div></article>
+        <article class="menu-item reveal"><img src="assets/img/photo-1565299624946-b28f40a0ae38-w200.webp" alt="Wood-fired flatbread" loading="lazy"><div><h3><span>Wood-fired Flatbread</span><span>$13.95</span></h3><p>Tomato, mozzarella, basil and a drizzle of chilli honey.</p><div class="tags"><span class="tag">Vegetarian</span></div></div></article>
+        <article class="menu-item reveal"><img src="assets/img/photo-1467003909585-2f8a72700288-w200-left.webp" alt="Falafel plate" loading="lazy"><div><h3><span>Falafel Plate</span><span>$14.25</span></h3><p>Crispy falafel, hummus, tabbouleh, pickles and warm pita.</p><div class="tags"><span class="tag">Vegan</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="menu-cat" id="drinks">
+      <h2>Drinks</h2>
+      <p>Freshly pressed, house-brewed and naturally refreshing.</p>
+      <div class="menu-list">
+        <article class="menu-item reveal"><div class="thumb drink">L</div><div><h3><span>Mint Lemonade</span><span>$4.50</span></h3><p>Fresh lemon, mint and a touch of cane sugar.</p></div></article>
+        <article class="menu-item reveal"><div class="thumb drink">G</div><div><h3><span>Green Juice</span><span>$6.95</span></h3><p>Cold-pressed apple, cucumber, kale, celery and ginger.</p><div class="tags"><span class="tag">Vegan</span></div></div></article>
+        <article class="menu-item reveal"><div class="thumb drink">T</div><div><h3><span>Hibiscus Iced Tea</span><span>$3.95</span></h3><p>House-brewed hibiscus tea, lightly sweetened.</p></div></article>
+        <article class="menu-item reveal"><div class="thumb drink">C</div><div><h3><span>Cold Brew</span><span>$4.75</span></h3><p>Slow-steeped for 18 hours, smooth and bold.</p></div></article>
+      </div>
+    </section>
+  </div>
+
+  <section class="section cta-band">
+    <div class="container reveal">
+      <span class="eyebrow">Ready to eat?</span>
+      <h2>Order for pickup or delivery.</h2>
+      <p class="lead">Allergy or dietary questions? <a href="contact.html">Get in touch</a> and we'll help.</p>
+      <div class="hero-actions"><a href="index.html#order" class="btn btn-primary">Order Online</a></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/order-agent.js"></script>
+</body>
+</html>

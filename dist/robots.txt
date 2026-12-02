@@ -1,0 +1,6 @@
+# PLACEHOLDER: replace www.example.com with the client's real domain
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://verdant-restaurant.netlify.app/sitemap.xml

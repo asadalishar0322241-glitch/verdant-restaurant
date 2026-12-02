@@ -1,0 +1,10 @@
+# Upload zip (rebuilt from dist when needed)
+*.zip
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

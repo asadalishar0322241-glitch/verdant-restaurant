@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Catering — Verdant Kitchen</title>
+  <meta name="description" content="Fresh catering for offices, events and celebrations. Request a quote from Verdant Kitchen.">
+  <meta name="theme-color" content="#1f3a2e">
+  <meta property="og:image" content="https://verdant-restaurant.netlify.app/assets/img/photo-1504674900247-0877df9cc836-w1200.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <section class="page-hero">
+    <img src="assets/img/photo-1504674900247-0877df9cc836-w1800.webp" alt="">
+    <div class="container">
+      <span class="eyebrow">Catering</span>
+      <h1>Fresh food for every occasion.</h1>
+      <p>Office lunches, meetings, parties and celebrations — we'll take care of the food.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal"><div><span class="eyebrow">How it works</span><h2>Catering made simple.</h2></div></div>
+      <div class="values">
+        <div class="value reveal"><span class="num">01</span><h3>Tell us about your event</h3><p>Share the date, number of guests and any dietary needs using the form below.</p></div>
+        <div class="value reveal reveal-d1"><span class="num">02</span><h3>Get a tailored quote</h3><p>Our team replies with menu suggestions and pricing that fit your event.</p></div>
+        <div class="value reveal reveal-d2"><span class="num">03</span><h3>We deliver, you enjoy</h3><p>Fresh food arrives ready to serve, by pickup or delivery.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dishes" id="request">
+    <div class="container form-wrap">
+      <div class="reveal">
+        <span class="eyebrow">Request a quote</span>
+        <h2>Let's plan your menu.</h2>
+        <p class="lead">Tell us a little about your event and we'll get back to you.</p>
+        <ul class="contact-list">
+          <li><strong>Minimum order</strong>10 guests</li>
+          <li><strong>Notice required</strong>48 hours</li>
+          <li><strong>Catering contact</strong>catering@verdantkitchen.com</li>
+        </ul>
+      </div>
+      <form class="form reveal reveal-d1" data-form="catering">
+        <div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" required autocomplete="name"><span class="err"></span></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"><span class="err"></span></div>
+        <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" required autocomplete="tel" pattern="[0-9\s\(\)\+\-]{7,}"><span class="err"></span></div>
+        <div class="field"><label for="c-date">Event date</label><input id="c-date" name="date" type="date" required><span class="err"></span></div>
+        <div class="field"><label for="c-guests">Number of guests</label><input id="c-guests" name="guests" type="number" min="1" required><span class="err"></span></div>
+        <div class="field"><label for="c-type">Service</label><select id="c-type" name="service" required><option value="">Choose…</option><option>Pickup</option><option>Delivery</option></select><span class="err"></span></div>
+        <div class="field full"><label for="c-msg">Event details &amp; dietary needs</label><textarea id="c-msg" name="message"></textarea><span class="err"></span></div>
+        <button class="btn btn-primary" type="submit">Send Request</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq">
+      <h2 style="margin-top:0">Catering questions</h2>
+      <details><summary>How far in advance should I order?</summary><p>We ask for at least 48 hours' notice. For events over 100 guests, one week is ideal.</p></details>
+      <details><summary>Do you offer options for dietary needs?</summary><p>Yes — vegetarian, vegan and gluten-free options are available, and every tray is clearly labelled.</p></details>
+      <details><summary>Do you deliver?</summary><p>We deliver within 10 miles of any of our kitchens. Delivery is free on orders over $250.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/order-agent.js"></script>
+</body>
+</html>

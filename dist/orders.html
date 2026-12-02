@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Orders Dashboard — Verdant Kitchen</title>
+  <meta name="description" content="Demo dashboard where the restaurant sees orders placed through the AI ordering assistant.">
+  <meta name="theme-color" content="#1f3a2e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body class="dash-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main" class="dash">
+  <div class="container">
+    <div class="dash-top">
+      <div>
+        <span class="eyebrow">Restaurant view · Demo</span>
+        <h1>Orders Dashboard</h1>
+        <p class="dash-note">Orders placed through the AI chat appear here instantly. In this demo they are saved only in this browser.</p>
+      </div>
+      <button type="button" class="btn btn-outline dash-clear">Clear demo orders</button>
+    </div>
+
+    <div class="dash-stats" aria-live="polite">
+      <div class="stat"><span>Orders today</span><strong id="st-today">0</strong></div>
+      <div class="stat"><span>Revenue today</span><strong id="st-rev">$0.00</strong></div>
+      <div class="stat"><span>In the kitchen</span><strong id="st-active">0</strong></div>
+      <div class="stat"><span>Average order</span><strong id="st-avg">$0.00</strong></div>
+    </div>
+
+    <div class="dash-filter" role="group" aria-label="Filter orders">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="new" aria-pressed="false">New</button>
+      <button type="button" data-f="preparing" aria-pressed="false">Preparing</button>
+      <button type="button" data-f="ready" aria-pressed="false">Ready</button>
+      <button type="button" data-f="completed" aria-pressed="false">Completed</button>
+    </div>
+
+    <div class="dash-list" id="dash-list"></div>
+    <div class="dash-empty" id="dash-empty" hidden>
+      <h2>No orders yet</h2>
+      <p>Open the website in another tab, order through the “Order with AI” chat, and the order will appear here.</p>
+      <a href="menu.html" class="btn btn-primary" target="_blank" rel="noopener">Open the menu</a>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>
