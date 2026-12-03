@@ -60,8 +60,12 @@
     .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
     .replace(/['’]/g, '')
     .replace(/\$\s?\d+(\.\d+)?|\d+(\.\d+)?\s*(\$|dollars?|usd|bucks|ڈالر)/g, ' pricetag ')
+    // "10 min", "10 mint", "1 ghanta" are a time, never a quantity
+    .replace(/\d+\s*(minutes?|minute|mints?|mins?|mnts?|minat|ghant[ae]y?|ghanty|hours?|hrs?|منٹ|گھنٹ[ےا])(?![a-z])/g, ' timetag ')
     .replace(/(\d)\s*x\b/g, '$1 ').replace(/\bx\s*(\d)/g, ' $1')
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    // plurals: "bowls" → "bowl", "coffees" → "coffee"
+    .replace(/\b(bowl|salad|plate|drink|coffee|lemonade|juice|burger|pizza|fries|tea|brew|wrap|sandwich)s\b/g, '$1')
     .replace(/\s+/g, ' ').trim() + ' ');
   const has = (n, list) => list.some(w => n.includes(' ' + w + ' '));
   const money = c => '⁦$' + (c / 100).toFixed(2) + '⁩'; // LTR isolate keeps "$12.95" intact inside Urdu text
@@ -113,21 +117,24 @@
 
   /* ---------- State ---------- */
   const KEY = 'vk-order-agent';
-  const fresh = () => ({ lang: 'en', cart: [], ask: 'more', pending: null, drinkOffered: false, type: '', address: '', name: '', phone: '', lastOrder: '' });
+  const fresh = () => ({ lang: 'en', cart: [], ask: 'more', pending: null, drinkOffered: false, type: '', address: '', name: '', phone: '', lastOrder: '', lastType: '' });
   let S = fresh(), history = [], isOpen = false;
   try { const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (saved) { S = Object.assign(fresh(), saved.S); history = saved.history || []; isOpen = !!saved.open; } } catch {}
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ S, history: history.slice(-60), open: isOpen })); } catch {} };
 
   const L = (en, ru, ur) => S.lang === 'ur' ? (ur ?? ru) : S.lang === 'ru' ? ru : en;
 
-  const RU_WORDS = ['chahiye', 'chahie', 'chaiye', 'aur', 'ek', 'aik', 'kya', 'hai', 'hain', 'haan', 'han', 'nahi', 'nahin', 'bas', 'mujhe', 'dena', 'dedo', 'de', 'do', 'karo', 'kar', 'kitne', 'kitna', 'kitni', 'mein', 'main', 'salam', 'assalam', 'bhai', 'ji', 'jee', 'theek', 'acha', 'achha', 'wala', 'wali', 'ka', 'ki', 'ke', 'hoga', 'milega', 'batao', 'bataen', 'dikhao', 'mera', 'meri', 'naam', 'ghar', 'shukriya', 'yaar', 'kuch', 'sab', 'hata', 'chalo', 'lena', 'pani', 'machli', 'nimbu', 'walaikum', 'aoa', 'kaun', 'konsa'];
-  const EN_WORDS = ['i', 'want', 'please', 'the', 'and', 'would', 'like', 'need', 'give', 'have', 'can', 'yes', 'no', 'thanks', 'thank', 'hello', 'hi', 'hey', 'order', 'get', 'me', 'my', 'is', 'what', 'how', 'much', 'with', 'for', 'some', 'add', 'remove', 'that', 'all', 'it', 'you', 'your', 'show', 'okay', 'sure'];
+  const RU_WORDS = ['chahiye', 'chahie', 'chaiye', 'aur', 'ek', 'aik', 'kya', 'hai', 'hain', 'haan', 'han', 'nahi', 'nahin', 'bas', 'mujhe', 'dena', 'dedo', 'de', 'do', 'karo', 'kar', 'kitne', 'kitna', 'kitni', 'mein', 'main', 'salam', 'assalam', 'bhai', 'ji', 'jee', 'theek', 'acha', 'achha', 'wala', 'wali', 'ka', 'ki', 'ke', 'hoga', 'milega', 'batao', 'bataen', 'dikhao', 'mera', 'meri', 'naam', 'ghar', 'shukriya', 'yaar', 'kuch', 'sab', 'hata', 'chalo', 'lena', 'pani', 'machli', 'nimbu', 'walaikum', 'aoa', 'kaun', 'konsa',
+    // common quick-typing spellings
+    'muje', 'muji', 'mujy', 'mjhe', 'mujhay', 'chaii', 'chai', 'chahye', 'chahiy', 'chaheye', 'chahie', 'chaye', 'me', 'mai', 'mn', 'hy', 'hn', 'ha', 'nhi', 'nh', 'nai', 'kro', 'krdo', 'kar do', 'kr', 'q', 'kyun', 'kyu', 'tu', 'to', 'ap', 'aap', 'apka', 'jaldi', 'jldi', 'kab', 'tak', 'aayega', 'ayega', 'abhi', 'sahi', 'galat', 'thora', 'zara', 'alaikum'];
+  const EN_WORDS = ['i', 'want', 'please', 'the', 'and', 'would', 'like', 'need', 'give', 'have', 'can', 'yes', 'no', 'thanks', 'thank', 'hello', 'hi', 'hey', 'get', 'my', 'is', 'what', 'how', 'much', 'with', 'for', 'some', 'add', 'remove', 'that', 'all', 'it', 'you', 'your', 'show', 'okay', 'sure'];
   function detectLang(raw, n) {
     if (/[؀-ۿ]/.test(raw)) return 'ur';
     // The customer asks for a language directly
     if (/\benglish\b/.test(n)) return 'en';
     if (/\b(urdu|roman)\b/.test(n)) return 'ru';
-    const w = n.trim().split(' ');
+    // "chaiii" → "chaii": people stretch letters when typing fast
+    const w = n.trim().replace(/(.)\1{2,}/g, '$1$1').split(' ');
     const ru = w.filter(x => RU_WORDS.includes(x)).length, en = w.filter(x => EN_WORDS.includes(x)).length;
     if (ru > en) return 'ru';
     if (en > ru) return 'en';
@@ -235,8 +242,8 @@
       : L('It’ll be ready for pickup in about 20 minutes.', 'Takreeban 20 minute mein pickup ke liye ready hoga.', 'تقریباً 20 منٹ میں پک اپ کے لیے تیار ہوگا۔');
     let msg = L(`✅ Order ${id} is confirmed! ${when} Thank you!`, `✅ Order ${id} confirm ho gaya! ${when} Shukriya!`, `✅ آرڈر ${id} کنفرم ہو گیا! ${when} شکریہ!`);
     if (!sent) msg += '\n' + notSentNote();
-    const lang = S.lang;
-    S = fresh(); S.lang = lang; S.lastOrder = id; S.ask = 'done';
+    const lang = S.lang, type = S.type;
+    S = fresh(); S.lang = lang; S.lastOrder = id; S.lastType = type; S.ask = 'done';
     return msg;
   }
 
@@ -260,6 +267,7 @@
     gf: ['gluten free', 'gluten', 'گلوٹن'],
     recommend: ['recommend', 'popular', 'best', 'suggest', 'special', 'acha kya', 'kya acha', 'famous', 'mashhoor', 'اچھا', 'مشہور'],
     allergy: ['allergy', 'allergies', 'allergic', 'nuts', 'nut', 'peanut', 'peanuts', 'dairy', 'lactose', 'الرجی'],
+    rush: ['jaldi', 'jldi', 'jaldi chahiye', 'urgent', 'asap', 'quickly', 'kab tak', 'kab aayega', 'kab ayega', 'kab aye ga', 'kab aaega', 'when will', 'how long', 'kitni der', 'kitna time', 'kab milega', 'جلدی', 'کب تک', 'کب آئے گا'],
     deliveryInfo: ['delivery fee', 'delivery charge', 'delivery charges', 'delivery time', 'kitni der', 'how long', 'kab tak', 'kitna time', 'delivery area', 'deliver to', 'kahan tak', 'کتنی دیر'],
     payment: ['card', 'pay', 'payment', 'cash', 'jazzcash', 'easypaisa', 'otp', 'cvv', 'ادائیگی'],
     deals: ['deal', 'deals', 'discount', 'offer', 'promo', 'coupon', 'sale', 'ڈیل', 'ڈسکاؤنٹ'],
@@ -311,6 +319,37 @@
     if (has(n, W.probe)) return L('Sorry, I can’t share that. Can I help you with an order?', 'Maaf kijiye, yeh share nahi kar sakta. Order mein madad karun?', 'معذرت، یہ شیئر نہیں کر سکتا۔ آرڈر میں مدد کروں؟');
     if (has(n, ['card number', 'cvv', 'otp', 'pin'])) return L('Please never share card details or OTPs in chat — you pay on pickup or delivery.', 'Chat mein kabhi card details ya OTP share na karein — payment pickup ya delivery par hoti hai.', 'چیٹ میں کبھی کارڈ کی تفصیل یا OTP شیئر نہ کریں — ادائیگی پک اپ یا ڈیلیوری پر ہوتی ہے۔');
     if (has(n, W.rude)) return L('I’m here to help 🙂 What would you like to order?', 'Main madad ke liye hoon 🙂 Kya order karna chahenge?', 'میں مدد کے لیے ہوں 🙂 کیا آرڈر کرنا چاہیں گے؟');
+
+    // Time requests: "order 10 min mein chahiye", "jaldi", "kab tak aayega" — answer honestly, never promise a faster time
+    // If the message also orders something, the order is handled below and this answer is added to it
+    let timeNote = '';
+    const hasItems = P.some(x => x.kind === 'item' || x.kind === 'group' || x.kind === 'na');
+    if (has(n, ['timetag']) || has(n, W.rush) || (S.lastOrder && has(n, W.deliveryInfo))) timeNote = (() => {
+      const tm = raw.match(/(\d+)\s*(min|mint|mnt|minat|ghant|hour|hr|منٹ|گھنٹ)/i);
+      const mins = tm ? (+tm[1]) * (/ghant|hour|hr|گھنٹ/i.test(tm[2]) ? 60 : 1) : null;
+      const type = S.type || S.lastType;
+      const ref = S.lastOrder ? L(`Your order ${S.lastOrder}: `, `Aap ka order ${S.lastOrder}: `, `آپ کا آرڈر ${S.lastOrder}: `) : '';
+      const normal = type === 'pickup'
+        ? L('pickup is ready in about 20 minutes.', 'pickup takreeban 20 minute mein ready hota hai.', 'پک اپ تقریباً 20 منٹ میں تیار ہوتا ہے۔')
+        : type === 'delivery'
+          ? L('delivery takes about 35–45 minutes.', 'delivery mein takreeban 35–45 minute lagte hain.', 'ڈیلیوری میں تقریباً 35–45 منٹ لگتے ہیں۔')
+          : L('delivery takes about 35–45 minutes, pickup is ready in about 20.', 'delivery mein 35–45 minute, pickup takreeban 20 minute mein ready.', 'ڈیلیوری میں 35–45 منٹ، پک اپ تقریباً 20 منٹ میں تیار۔');
+      if (mins && (mins >= 45 || (type === 'pickup' && mins >= 20))) {
+        return ref + L(`Yes, that works — ${normal}`, `Jee, ho jayega — ${normal}`, `جی، ہو جائے گا — ${normal}`);
+      }
+      // A plain "when will it come?" gets a plain answer, not an apology
+      if (!mins && !has(n, ['jaldi', 'jldi', 'jaldi chahiye', 'urgent', 'asap', 'quickly', 'جلدی'])) {
+        return ref ? ref + normal : normal.charAt(0).toUpperCase() + normal.slice(1);
+      }
+      const want = mins ? L(`in ${mins} minutes`, `${mins} minute`, `${mins} منٹ`) : L('any faster', 'is se jaldi', 'اس سے جلدی');
+      const tip = type === 'delivery'
+        ? L(' Pickup is the fastest option (about 20 min).', ' Sab se jaldi pickup hai (takreeban 20 minute).', ' سب سے جلدی پک اپ ہے (تقریباً 20 منٹ)۔')
+        : '';
+      return ref + L(`Sorry, I can’t promise it ${want} — ${normal}${tip} For something urgent, please call (555) 214-7788.`,
+        `Maaf kijiye, ${want} ka wada nahi kar sakta — ${normal}${tip} Bohat zaroori ho to (555) 214-7788 par call karein.`,
+        `معذرت، ${want} کا وعدہ نہیں کر سکتا — ${normal}${tip} بہت ضروری ہو تو (555) 214-7788 پر کال کریں۔`);
+    })();
+    if (timeNote && !hasItems) return timeNote;
 
     // Checkout data steps (free text)
     if (S.ask === 'address' && !dishes.length) {
@@ -405,7 +444,7 @@
     }
 
     // Pending answers: quantity or "which one"
-    if (!dishes.length && !groups.length && S.pending) {
+    if (!dishes.length && !groups.length && !nas.length && S.pending) {
       const numOnly = P.loose ?? n.trim().split(' ').map(t => NUM[t]).find(v => v) ?? null;
       if (S.ask === 'qty' && numOnly) {
         if (numOnly > MAX_QTY) return tooMany();
@@ -435,7 +474,7 @@
       if (added.length) parts.push(L('Added! ', 'Add kar diya! ', 'شامل کر دیا! ') + cartText() + '.');
       if (!question) { S.pending = null; question = nas.length && !added.length ? '' : askMore(); }
       if (nas.length && !added.length && !question) S.ask = 'more';
-      return (greet + parts.join(' ') + ' ' + question).trim();
+      return (greet + parts.join(' ') + (timeNote ? ' ' + timeNote : '') + ' ' + question).trim();
     }
 
     // Conversation steps
