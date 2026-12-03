@@ -93,7 +93,12 @@
     while ((m = re.exec(s))) {
       const t = m[0];
       if (/^\d{1,3}$/.test(t)) found.push({ kind: 'num', val: +t, at: m.index });
-      else if (NUM[t] !== undefined) found.push({ kind: 'num', val: NUM[t], at: m.index, word: true });
+      else if (NUM[t] !== undefined) {
+        // "kar do", "de do", "hata do": here "do" is a verb ("do it"), not the number two
+        const prev = s.slice(0, m.index).trim().split(' ').pop();
+        if (t === 'do' && ['kar', 'kr', 'de', 'dy', 'le', 'karwa', 'hata', 'bata', 'nikal', 'bhej', 'dikha', 'add', 'kam'].includes(prev)) continue;
+        found.push({ kind: 'num', val: NUM[t], at: m.index, word: true });
+      }
     }
     found.sort((a, b) => a.at - b.at);
     // A number applies to the next dish; a trailing number applies to the dish before it
@@ -126,8 +131,8 @@
 
   const RU_WORDS = ['chahiye', 'chahie', 'chaiye', 'aur', 'ek', 'aik', 'kya', 'hai', 'hain', 'haan', 'han', 'nahi', 'nahin', 'bas', 'mujhe', 'dena', 'dedo', 'de', 'do', 'karo', 'kar', 'kitne', 'kitna', 'kitni', 'mein', 'main', 'salam', 'assalam', 'bhai', 'ji', 'jee', 'theek', 'acha', 'achha', 'wala', 'wali', 'ka', 'ki', 'ke', 'hoga', 'milega', 'batao', 'bataen', 'dikhao', 'mera', 'meri', 'naam', 'ghar', 'shukriya', 'yaar', 'kuch', 'sab', 'hata', 'chalo', 'lena', 'pani', 'machli', 'nimbu', 'walaikum', 'aoa', 'kaun', 'konsa',
     // common quick-typing spellings
-    'muje', 'muji', 'mujy', 'mjhe', 'mujhay', 'chaii', 'chai', 'chahye', 'chahiy', 'chaheye', 'chahie', 'chaye', 'me', 'mai', 'mn', 'hy', 'hn', 'ha', 'nhi', 'nh', 'nai', 'kro', 'krdo', 'kar do', 'kr', 'q', 'kyun', 'kyu', 'tu', 'to', 'ap', 'aap', 'apka', 'jaldi', 'jldi', 'kab', 'tak', 'aayega', 'ayega', 'abhi', 'sahi', 'galat', 'thora', 'zara', 'alaikum'];
-  const EN_WORDS = ['i', 'want', 'please', 'the', 'and', 'would', 'like', 'need', 'give', 'have', 'can', 'yes', 'no', 'thanks', 'thank', 'hello', 'hi', 'hey', 'get', 'my', 'is', 'what', 'how', 'much', 'with', 'for', 'some', 'add', 'remove', 'that', 'all', 'it', 'you', 'your', 'show', 'okay', 'sure'];
+    'muje', 'muji', 'mujy', 'mjhe', 'mujhay', 'chaii', 'chai', 'chahye', 'chahiy', 'chaheye', 'chahie', 'chaye', 'me', 'mai', 'mn', 'hy', 'hn', 'ha', 'nhi', 'nh', 'nai', 'kro', 'krdo', 'kar do', 'kr', 'q', 'kyun', 'kyu', 'tu', 'ap', 'aap', 'apka', 'jaldi', 'jldi', 'kab', 'tak', 'aayega', 'ayega', 'abhi', 'sahi', 'galat', 'thora', 'zara', 'alaikum', 'kia', 'hal', 'haal', 'kaise', 'kese', 'kesy', 'ho', 'tum', 'kon', 'bhejo', 'sunao', 'milta', 'jaunga', 'khud', 'aayega', 'milega', 'hua', 'karna', 'karni'];
+  const EN_WORDS = ['i', 'want', 'please', 'the', 'and', 'would', 'like', 'need', 'give', 'have', 'can', 'yes', 'no', 'thanks', 'thank', 'hello', 'hi', 'hey', 'get', 'my', 'is', 'make', 'a', 'an', 'of', 'are', 'does', 'could', 'will', 'this', 'there', 'website', 'where', 'when', 'what', 'how', 'much', 'with', 'for', 'some', 'add', 'remove', 'that', 'all', 'it', 'you', 'your', 'show', 'okay', 'sure'];
   function detectLang(raw, n) {
     if (/[؀-ۿ]/.test(raw)) return 'ur';
     // The customer asks for a language directly
@@ -181,6 +186,7 @@
   };
   const askType = () => {
     if (!S.cart.length) { S.ask = 'more'; return L('Your cart is empty — what would you like to order?', 'Cart abhi khali hai — kya order karna chahenge?', 'کارٹ ابھی خالی ہے — کیا آرڈر کرنا چاہیں گے؟'); }
+    if (S.type) return askNext(); // pickup/delivery already chosen: don't ask again
     S.ask = 'type'; return L('Pickup or delivery?', 'Pickup ya delivery?', 'پک اپ یا ڈیلیوری؟');
   };
   const askNext = () => {
@@ -249,26 +255,36 @@
 
   /* ---------- Intent word lists ---------- */
   const W = {
-    greet: ['salam', 'salaam', 'assalam', 'assalam o alaikum', 'assalamualaikum', 'aoa', 'hi', 'hello', 'hey', 'helo', 'السلام علیکم', 'سلام', 'ہیلو'],
+    greet: ['salam', 'salaam', 'assalam', 'assalam o alaikum', 'assalamualaikum', 'aoa', 'hi', 'hello', 'hey', 'helo', 'good morning', 'good evening', 'good afternoon', 'السلام علیکم', 'سلام', 'ہیلو'],
     thanks: ['thanks', 'thank you', 'thx', 'shukriya', 'shukria', 'meherbani', 'شکریہ'],
     yes: ['yes', 'yeah', 'yep', 'yup', 'haan', 'han', 'ha', 'haa', 'ji', 'jee', 'g', 'confirm', 'ok', 'okay', 'theek', 'theek hai', 'sure', 'done kar do', 'ہاں', 'جی', 'کنفرم', 'ٹھیک'],
     no: ['no', 'nope', 'nah', 'nahi', 'nahin', 'na', 'no thanks', 'نہیں', 'change', 'tabdeeli', 'تبدیلی'],
     done: ['bas', 'bus', 'thats all', 'thats it', 'nothing else', 'kuch nahi', 'aur kuch nahi', 'done', 'checkout', 'check out', 'itna hi', 'order kar do', 'order karo', 'place order', 'place my order', 'بس', 'چیک آؤٹ'],
     pickup: ['pickup', 'pick up', 'collect', 'takeaway', 'take away', 'khud', 'le jaunga', 'le jaungi', 'lene aunga', 'lene aungi', 'پک اپ', 'خود'],
     delivery: ['delivery', 'deliver', 'home delivery', 'ghar', 'bhej do', 'ڈیلیوری', 'ڈلیوری', 'گھر'],
-    remove: ['remove', 'hata', 'hatao', 'hata do', 'nikal', 'nikalo', 'nikal do', 'delete', 'minus', 'without', 'nahi chahiye', 'mat dena', 'ہٹا', 'نکال'],
+    remove: ['remove', 'hata', 'hatao', 'hata do', 'nikal', 'nikalo', 'nikal do', 'delete', 'minus', 'without', 'nahi chahiye', 'mat dena', 'kam', 'kam kar do', 'kam karo', 'kam kr do', 'less', 'reduce', 'ہٹا', 'نکال', 'کم'],
     clear: ['clear cart', 'empty cart', 'clear', 'cart khali', 'sab hata', 'sab hata do', 'sab nikal', 'start over', 'reset', 'سب ہٹا'],
     cancelOrder: ['cancel order', 'cancel my order', 'cancel the order', 'order cancel', 'cancel', 'rehne do', 'rehnay do', 'آرڈر کینسل', 'کینسل'],
     setQty: ['make it', 'instead', 'change to', 'sirf', 'only'],
-    cart: ['cart', 'my order', 'mera order', 'basket', 'کارٹ', 'میرا آرڈر'],
-    menu: ['menu', 'show menu', 'kya kya hai', 'what do you have', 'what do you sell', 'options', 'مینو'],
+    // "3 kar do shawarma" sets the amount, unless they say add/more ("aur 3 kar do")
+    setQtyVerb: ['kar do', 'kardo', 'kr do', 'krdo', 'karo', 'kro', 'kar den', 'kar dein'],
+    addWords: ['add', 'aur', 'or', 'mazeed', 'extra', 'more', 'bhi', 'another'],
+    cart: ['cart', 'my order', 'mera order', 'basket', 'total', 'bill', 'kitna hua', 'kitne hue', 'kitna bana', 'کارٹ', 'میرا آرڈر', 'بل'],
+    menu: ['menu', 'show menu', 'kya kya hai', 'kya kya milta', 'kya milta hai', 'what do you have', 'what do you sell', 'what do you serve', 'options', 'rates', 'rate list', 'price list', 'prices', 'مینو'],
+    smalltalk: ['kaise ho', 'kese ho', 'kesy ho', 'kaisay ho', 'kya haal', 'kia hal', 'kia haal', 'kya hal', 'kiya hal', 'how are you', 'how r u', 'sab theek', 'کیسے ہو', 'کیا حال'],
+    ack: ['ok', 'okay', 'k', 'hmm', 'hmmm', 'acha', 'achha', 'accha', 'theek', 'theek hai', 'thik hai', 'alright', 'fine', 'ٹھیک'],
+    foodInfo: ['spicy', 'teekha', 'tikha', 'teekhi', 'mirch', 'halal', 'fresh', 'portion', 'size', 'kitna bara', 'kitna bada', 'kitne log', 'serve', 'ingredients', 'kids', 'bachon', 'bachay', 'calories', 'حلال', 'تیکھا'],
+    light: ['halka', 'halki', 'light', 'healthy', 'diet'],
+    track: ['rider', 'tracking', 'track', 'kahan pohncha', 'kahan pahuncha', 'order status', 'status', 'kahan hai mera order', 'order kahan'],
+    change: ['change', 'badal', 'badalna', 'badlo', 'tabdeel', 'galat', 'ghalat', 'wrong', 'update'],
+    field: ['address', 'adress', 'pata', 'naam', 'name', 'number', 'phone', 'mobile'],
     vegan: ['vegan', 'ویگن'],
     veg: ['veg', 'vegetarian', 'veggie', 'sabzi', 'no meat', 'سبزی'],
     gf: ['gluten free', 'gluten', 'گلوٹن'],
     recommend: ['recommend', 'popular', 'best', 'suggest', 'special', 'acha kya', 'kya acha', 'famous', 'mashhoor', 'اچھا', 'مشہور'],
     allergy: ['allergy', 'allergies', 'allergic', 'nuts', 'nut', 'peanut', 'peanuts', 'dairy', 'lactose', 'الرجی'],
     rush: ['jaldi', 'jldi', 'jaldi chahiye', 'urgent', 'asap', 'quickly', 'kab tak', 'kab aayega', 'kab ayega', 'kab aye ga', 'kab aaega', 'when will', 'how long', 'kitni der', 'kitna time', 'kab milega', 'جلدی', 'کب تک', 'کب آئے گا'],
-    deliveryInfo: ['delivery fee', 'delivery charge', 'delivery charges', 'delivery time', 'kitni der', 'how long', 'kab tak', 'kitna time', 'delivery area', 'deliver to', 'kahan tak', 'کتنی دیر'],
+    deliveryInfo: ['delivery free', 'free delivery', 'delivery charge', 'delivery kitne', 'delivery ka', 'delivery fee', 'delivery charge', 'delivery charges', 'delivery time', 'kitni der', 'how long', 'kab tak', 'kitna time', 'delivery area', 'deliver to', 'kahan tak', 'کتنی دیر'],
     payment: ['card', 'pay', 'payment', 'cash', 'jazzcash', 'easypaisa', 'otp', 'cvv', 'ادائیگی'],
     deals: ['deal', 'deals', 'discount', 'offer', 'promo', 'coupon', 'sale', 'ڈیل', 'ڈسکاؤنٹ'],
     hours: ['timing', 'timings', 'hours', 'open', 'close', 'closed', 'kab khulta', 'kab band', 'location', 'locations', 'branch', 'where are you', 'kahan hai', 'kahan ho', 'اوقات'],
@@ -282,9 +298,9 @@
 
   const naText = u => {
     const alt = byId[UNAVAILABLE[u].alt];
-    return L(`Sorry, ${UNAVAILABLE[u].label.toLowerCase()} isn’t on our menu. How about the ${alt.name} (${money(alt.price)})?`,
-      `Maaf kijiye, ${UNAVAILABLE[u].label.toLowerCase()} hamare menu par nahi hai. ${alt.name} (${money(alt.price)}) try karenge?`,
-      `معذرت، ${UNAVAILABLE[u].label} ہمارے مینو میں نہیں ہے۔ ${alt.name} (${money(alt.price)}) ٹرائی کریں گے؟`);
+    return L(`Sorry, we don’t have ${UNAVAILABLE[u].label.toLowerCase()}. How about the ${alt.name} (${money(alt.price)})?`,
+      `Maaf kijiye, ${UNAVAILABLE[u].label.toLowerCase()} hamare paas nahi hai. ${alt.name} (${money(alt.price)}) try karenge?`,
+      `معذرت، ${UNAVAILABLE[u].label} ہمارے پاس نہیں ہے۔ ${alt.name} (${money(alt.price)}) ٹرائی کریں گے؟`);
   };
   const allergyText = () => L('Our kitchen handles nuts, gluten and dairy, so we can’t guarantee any dish is allergen-free. For a serious allergy, please call (555) 214-7788.',
     'Hamari kitchen mein nuts, gluten aur dairy use hote hain, is liye koi dish 100% allergen-free guarantee nahi. Serious allergy ho to (555) 214-7788 par call karein.',
@@ -301,7 +317,10 @@
     const isQ = raw.includes('?') || raw.includes('؟') || has(n, W.priceQ) || has(n, W.availQ);
     // Salam is always answered with "Walaikum Assalam", whatever the language
     const salam = has(n, ['salam', 'salaam', 'slam', 'assalam', 'asalam', 'assalam o alaikum', 'assalamualaikum', 'asalamualaikum', 'aoa', 'السلام علیکم', 'سلام']);
-    const greet = salam ? L('Walaikum Assalam! ', 'Walaikum Assalam! ', 'وعلیکم السلام! ') : has(n, W.greet) ? L('Hello! ', 'Hello! ', 'ہیلو! ') : '';
+    const tod = ['good morning', 'good evening', 'good afternoon'].find(g => has(n, [g]));
+    const greet = salam ? L('Walaikum Assalam! ', 'Walaikum Assalam! ', 'وعلیکم السلام! ')
+      : tod ? tod.charAt(0).toUpperCase() + tod.slice(1) + '! '
+      : has(n, W.greet) ? L('Hello! ', 'Hello! ', 'ہیلو! ') : '';
     const welcome = () => greet + L(`Welcome to ${BRAND} 😊 What would you like to order today?`, `${BRAND} mein khush aamdeed 😊 Aaj kya order karna chahenge?`, `${BRAND} میں خوش آمدید 😊 آج کیا آرڈر کرنا چاہیں گے؟`);
 
     if (S.ask === 'done') {
@@ -351,6 +370,20 @@
     })();
     if (timeNote && !hasItems) return timeNote;
 
+    // After an order is confirmed: tracking, cancelling or changing it goes to the restaurant
+    const placed = S.lastOrder && !S.cart.length;
+    if (placed && has(n, W.track)) return L(`There’s no live tracking in this demo. For order ${S.lastOrder}, please call (555) 214-7788.`, `Is demo mein live tracking nahi hai. Order ${S.lastOrder} ke baare mein (555) 214-7788 par call kar lein.`, `اس ڈیمو میں لائیو ٹریکنگ نہیں ہے۔ آرڈر ${S.lastOrder} کے بارے میں (555) 214-7788 پر کال کر لیں۔`);
+    if (placed && !hasItems && (has(n, W.cancelOrder) || (has(n, W.change) && has(n, W.field)))) {
+      return L(`Order ${S.lastOrder} is already confirmed — to cancel or change it, please call (555) 214-7788.`, `Order ${S.lastOrder} confirm ho chuka hai — cancel ya change ke liye (555) 214-7788 par call karein.`, `آرڈر ${S.lastOrder} کنفرم ہو چکا ہے — کینسل یا تبدیلی کے لیے (555) 214-7788 پر کال کریں۔`);
+    }
+
+    // "address change karna hai" / "number galat hai" during checkout: ask for that detail again
+    if (S.cart.length && !hasItems && has(n, W.change) && has(n, W.field)) {
+      if (has(n, ['address', 'adress', 'pata'])) { S.type = 'delivery'; S.address = ''; S.ask = 'address'; return L('Sure — what’s the new address?', 'Zaroor — naya address bata dein?', 'ضرور — نیا پتہ بتا دیں؟'); }
+      if (has(n, ['naam', 'name'])) { S.name = ''; S.ask = 'name'; return L('Sure — which name should I put?', 'Theek hai — naam kya likhun?', 'ٹھیک ہے — نام کیا لکھوں؟'); }
+      S.phone = ''; S.ask = 'phone'; return L('Sure — what’s the right phone number?', 'Theek hai — sahi phone number bata dein?', 'ٹھیک ہے — درست فون نمبر بتا دیں؟');
+    }
+
     // Checkout data steps (free text)
     if (S.ask === 'address' && !dishes.length) {
       if (raw.trim().length < 6) return L('Please share the full address (street, area).', 'Pura address bata dein (street, area).', 'پورا پتہ بتا دیں (گلی، علاقہ)۔');
@@ -366,6 +399,8 @@
       if (digits.length < 7 || digits.length > 15) return L('That doesn’t look like a phone number — could you check it?', 'Yeh phone number sahi nahi lag raha — dobara check kar lein?', 'یہ فون نمبر درست نہیں لگ رہا — دوبارہ چیک کر لیں؟');
       S.phone = raw.trim().slice(0, 25); return askNext();
     }
+    // At the summary, "nahi, ek aur salmon add karo" is an edit: handle the items instead of only asking what to change
+    if (S.ask === 'confirm' && (dishes.length || groups.length || nas.length)) S.ask = 'more';
     if (S.ask === 'confirm') {
       if (has(n, W.no)) { S.ask = 'more'; return L('No problem — what would you like to change?', 'Koi baat nahi — kya change karna hai?', 'کوئی بات نہیں — کیا تبدیل کرنا ہے؟'); }
       if (has(n, W.yes) && !dishes.length) return placeOrder();
@@ -384,13 +419,18 @@
       const msgs = dishes.map(d => {
         const it = byId[d.ref], l = S.cart.find(x => x.id === d.ref);
         if (!l) return L(`${it.name} isn’t in your cart.`, `${it.name} cart mein nahi hai.`, `${it.name} کارٹ میں نہیں ہے۔`);
-        if (d.qty && d.qty < l.qty) l.qty -= d.qty; else S.cart = S.cart.filter(x => x !== l);
+        if (d.qty && d.qty < l.qty) {
+          l.qty -= d.qty;
+          return L(`Removed ${d.qty} ${it.name}.`, `${d.qty} ${it.name} kam kar diya.`, `${d.qty} ${it.name} کم کر دیا۔`);
+        }
+        S.cart = S.cart.filter(x => x !== l);
         return L(`Removed ${it.name}.`, `${it.name} hata diya.`, `${it.name} ہٹا دیا۔`);
       });
       S.pending = null; S.ask = 'more';
       return msgs.join(' ') + ' ' + (S.cart.length ? cartText() + '. ' + L('Anything else?', 'Kuch aur?', 'کچھ اور؟') : L('Your cart is empty now.', 'Cart ab khali hai.', 'کارٹ اب خالی ہے۔'));
     }
-    if (has(n, W.setQty) && dishes.length === 1 && dishes[0].qty && cartQty(dishes[0].ref)) {
+    const setsQty = has(n, W.setQty) || (has(n, W.setQtyVerb) && !has(n, W.addWords));
+    if (setsQty && dishes.length === 1 && dishes[0].qty && cartQty(dishes[0].ref)) {
       if (dishes[0].qty > MAX_QTY) return tooMany();
       S.cart.find(x => x.id === dishes[0].ref).qty = dishes[0].qty; S.ask = 'more';
       return L('Updated: ', 'Update kar diya: ', 'اپڈیٹ کر دیا: ') + cartText() + '. ' + L('Anything else?', 'Kuch aur?', 'کچھ اور؟');
@@ -398,6 +438,18 @@
     if (has(n, W.cart) && !dishes.length && !has(n, W.cancelOrder)) {
       return S.cart.length ? cartText() + '. ' + (S.ask === 'more' ? L('Anything else?', 'Kuch aur?', 'کچھ اور؟') : '') : L('Your cart is empty — what would you like?', 'Cart khali hai — kya order karenge?', 'کارٹ خالی ہے — کیا آرڈر کریں گے؟');
     }
+
+    // "khud le jaunga" / "home delivery" while still adding items: take it, no need to wait for the question
+    if (S.cart.length && !hasItems && ['more', 'drink', 'choose', 'qty'].includes(S.ask) && !isQ && !has(n, W.deliveryInfo)) {
+      if (has(n, W.pickup)) { S.pending = null; S.type = 'pickup'; S.address = ''; return askNext(); }
+      if (has(n, W.delivery)) { S.pending = null; S.type = 'delivery'; return L(`Delivery is ${money(DELIVERY_FEE)}. `, `Delivery ${money(DELIVERY_FEE)} hai. `, `ڈیلیوری ${money(DELIVERY_FEE)} ہے۔ `) + askNext(); }
+    }
+
+    // Small talk: answer like a person, then back to the order
+    if (!hasItems && has(n, W.smalltalk)) return (greet || '') + L('I’m good, thanks for asking! 😊 What can I get you today?', 'Alhamdulillah, main theek hoon — shukriya! 😊 Aap batayein, kya order karna chahenge?', 'الحمدللہ، میں ٹھیک ہوں — شکریہ! 😊 آپ بتائیں، کیا آرڈر کرنا چاہیں گے؟');
+
+    // Questions about a dish's details we don't have: be honest, don't invent
+    if (!hasItems && has(n, W.foodInfo)) return L('I don’t have that detail for sure — please call (555) 214-7788 to check. Each dish’s description is on the Menu page.', 'Is ki pakki maloomat mere paas nahi — confirm karne ke liye (555) 214-7788 par call kar lein. Har dish ki tafseel Menu page par hai.', 'اس کی پکی معلومات میرے پاس نہیں — تصدیق کے لیے (555) 214-7788 پر کال کر لیں۔ ہر ڈش کی تفصیل مینو پیج پر ہے۔');
 
     // Info questions (answered from the prompt only)
     if (has(n, W.allergy) || (has(n, W.gf) && isQ && dishes.length)) {
@@ -417,6 +469,10 @@
       if (!ids.length) return L('Sorry, nothing in that section matches.', 'Maaf kijiye, us section mein aisa kuch nahi.', 'معذرت، اس سیکشن میں ایسا کچھ نہیں۔');
       S.pending = { ids, qty: null }; S.ask = 'choose';
       return `${optList(ids)}. ${L('Which one would you like?', 'Kaun sa lenge?', 'کون سا لیں گے؟')}`;
+    }
+    if (!dishes.length && has(n, W.light)) {
+      const ids = GROUPS[1].ids; S.pending = { ids, qty: null }; S.ask = 'choose';
+      return L(`For something light, try a salad: ${optList(ids)}. Which one?`, `Halka khana chahiye to salad behtar hai: ${optList(ids)}. Kaun sa lenge?`, `ہلکا کھانا چاہیے تو سلاد بہتر ہے: ${optList(ids)}۔ کون سا لیں گے؟`);
     }
     if (has(n, W.recommend)) {
       const ids = catFilter.filter(id => byId[id].popular); const use = ids.length ? ids : catFilter.slice(0, 3);
@@ -472,8 +528,8 @@
         question = L(`Which one? ${optList(ids)}`, `Kaun sa? ${optList(ids)}`, `کون سا؟ ${optList(ids)}`);
       }
       if (added.length) parts.push(L('Added! ', 'Add kar diya! ', 'شامل کر دیا! ') + cartText() + '.');
-      if (!question) { S.pending = null; question = nas.length && !added.length ? '' : askMore(); }
-      if (nas.length && !added.length && !question) S.ask = 'more';
+      if (!question) { S.pending = null; question = added.length ? askMore() : ''; }
+      if (!added.length && !question) S.ask = 'more';
       return (greet + parts.join(' ') + (timeNote ? ' ' + timeNote : '') + ' ' + question).trim();
     }
 
@@ -487,8 +543,19 @@
     if (S.ask === 'type') return L('Please choose pickup or delivery.', 'Pickup ya delivery choose karein.', 'پک اپ یا ڈیلیوری منتخب کریں۔');
     if (greet) return welcome();
     if (has(n, W.thanks)) return L('You’re welcome! Anything else?', 'Koi baat nahi! Kuch aur?', 'کوئی بات نہیں! کچھ اور؟');
+    // "ok", "hmm", "acha": nudge gently instead of "didn't understand"
+    if (has(n, W.ack) || /^\W*$/.test(raw)) {
+      return S.cart.length
+        ? L('Sure 🙂 Want to add anything else, or shall we check out?', 'Jee 🙂 Kuch aur add karna hai, ya order complete karein?', 'جی 🙂 کچھ اور شامل کرنا ہے، یا آرڈر مکمل کریں؟')
+        : L('Sure 🙂 What would you like to order? Type “menu” to see everything.', 'Jee 🙂 Kya order karna chahenge? Sab kuch dekhne ke liye “menu” likh dein.', 'جی 🙂 کیا آرڈر کرنا چاہیں گے؟ سب کچھ دیکھنے کے لیے “مینو” لکھ دیں۔');
+    }
     if (has(n, W.offTopic)) return L('Sorry, this isn’t my job — I can only help with food orders.', 'Sorry, yeh mera kaam nahi — main sirf food order mein madad kar sakta hoon.', 'معذرت، یہ میرا کام نہیں — میں صرف کھانے کے آرڈر میں مدد کر سکتا ہوں۔');
     return L('Sorry, I didn’t quite get that — what would you like to order?', 'Maaf kijiye, samajh nahi aaya — aap kya order karna chahenge?', 'معذرت، سمجھ نہیں آیا — آپ کیا آرڈر کرنا چاہیں گے؟');
+  }
+
+  // Test hook, only with ?agenttest in the address: lets checks run many messages without the UI
+  if (/[?&]agenttest\b/.test(location.search)) {
+    window.__vkAgent = { say: t => Promise.resolve(respond(t)), reset: () => { S = fresh(); }, state: () => JSON.parse(JSON.stringify(S)) };
   }
 
   /* ---------- UI ---------- */
