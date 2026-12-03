@@ -66,6 +66,8 @@ p { margin: 0 0 var(--space-2); }
 .btn-outline:hover { background: var(--forest); color: var(--cream); }
 .link-arrow { font-weight: 600; text-decoration: none; color: var(--forest); border-bottom: 1.5px solid currentColor; padding-bottom: 2px; transition: color .25s; }
 .link-arrow:hover { color: var(--clay); }
+/* Bigger tap area on touch screens, same look */
+@media (pointer: coarse) { .link-arrow { position: relative; } .link-arrow::after { content: ""; position: absolute; inset: -12px -8px; } }
 
 /* ===== Header ===== */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .35s, box-shadow .35s, padding .35s; padding-block: 1.25rem; color: var(--white); }

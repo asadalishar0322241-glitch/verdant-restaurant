@@ -503,7 +503,8 @@
     typing.append(el('i'), el('i'), el('i')); log.appendChild(typing); log.scrollTop = log.scrollHeight;
     let reply;
     try { reply = await respond(text); } catch { reply = 'Sorry, something went wrong. Please try again.'; }
-    await new Promise(r => setTimeout(r, 450 + Math.min(reply.length * 6, 700)));
+    // Short "typing…" pause so replies feel human but stay fast (0.3–0.7s)
+    await new Promise(r => setTimeout(r, 300 + Math.min(reply.length * 3, 400)));
     typing.remove(); bubble('bot', reply); history.push({ who: 'bot', text: reply });
     renderChips(); save(); busy = false; input.focus();
   }
