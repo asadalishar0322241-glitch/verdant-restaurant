@@ -12,8 +12,10 @@
   const li = links.map(([h, t]) => `<li><a href="${h}"${h === page ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
+  // Header and footer are written into every page's HTML (so they show without JavaScript).
+  // This script only builds them when a page still has an empty <header>/<footer>.
   const header = document.getElementById('site-header');
-  if (header) {
+  if (header && !header.children.length) {
     header.className = 'site-header';
     header.innerHTML = `
       <nav class="container nav" aria-label="Main">
@@ -32,7 +34,9 @@
   }
 
   const footer = document.getElementById('site-footer');
-  if (footer) {
+  const year = footer && footer.querySelector('.f-year');
+  if (year) year.textContent = new Date().getFullYear();
+  if (footer && !footer.children.length) {
     footer.className = 'site-footer';
     footer.innerHTML = `
       <div class="container">

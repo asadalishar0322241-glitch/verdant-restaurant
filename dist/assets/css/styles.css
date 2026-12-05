@@ -161,11 +161,11 @@ p { margin: 0 0 var(--space-2); }
 
 /* ===== Gallery ===== */
 .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 240px; gap: 1rem; grid-auto-flow: dense; }
-.gallery a { border-radius: var(--radius); overflow: hidden; display: block; background: var(--sand); }
-.gallery a:nth-child(1) { grid-row: span 2; }
-.gallery a:nth-child(4) { grid-column: span 2; }
+.gallery a, .gallery-item { border-radius: var(--radius); overflow: hidden; display: block; background: var(--sand); }
+.gallery > :nth-child(1) { grid-row: span 2; }
+.gallery > :nth-child(4) { grid-column: span 2; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease), filter .4s; }
-.gallery a:hover img { transform: scale(1.05); filter: brightness(.9); }
+.gallery > :hover img { transform: scale(1.05); filter: brightness(.9); }
 
 /* ===== Final CTA ===== */
 .cta-band { text-align: center; }
@@ -205,7 +205,7 @@ p { margin: 0 0 var(--space-2); }
   .dish-grid, .loc-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .gallery { grid-template-columns: repeat(3, 1fr); }
-  .gallery a:nth-child(4) { grid-column: auto; }
+  .gallery > :nth-child(4) { grid-column: auto; }
 }
 @media (max-width: 760px) {
   .split { grid-template-columns: 1fr; }
@@ -215,8 +215,8 @@ p { margin: 0 0 var(--space-2); }
   .dish-grid, .loc-grid { grid-template-columns: 1fr; }
   .dish-img { aspect-ratio: 4/3; }
   .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
-  .gallery a:nth-child(1) { grid-row: auto; }
-  .gallery a:nth-child(n+5) { display: none; }
+  .gallery > :nth-child(1) { grid-row: auto; }
+  .gallery > :nth-child(n+5) { display: none; }
   .feature { min-height: 460px; align-items: end; }
   .feature::after { background: linear-gradient(0deg, rgba(20,38,30,.92) 10%, rgba(20,38,30,.2) 100%); }
   .nav-cta .btn-primary { display: none; }
@@ -346,3 +346,15 @@ p { margin: 0 0 var(--space-2); }
 .diet-filter button[aria-pressed="true"], .diet-filter button:hover { background: var(--clay); border-color: var(--clay); color: var(--white); }
 .menu-item.hide, .menu-cat.hide { display: none; }
 .no-results { color: var(--muted); padding: 2rem 0; }
+
+/* Home: dish names & prices on menu cards, order section, contact line */
+.dish-list { list-style: none; margin: .9rem 0 0; padding: .75rem 0 0; border-top: 1px solid rgba(31,58,46,.12); display: grid; gap: .4rem; }
+.dish-list li { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; color: var(--forest); }
+.dish-list li span:last-child { font-weight: 600; color: var(--clay); white-space: nowrap; }
+.feature-body .hero-actions { margin-bottom: 1.25rem; }
+.feature-body .order-alt { font-size: .95rem; margin: 0; }
+.feature-body .order-alt a { color: #f3c9a8; }
+.contact-line { margin: 2rem 0 0; text-align: center; color: var(--muted); }
+.contact-line a { color: var(--forest); font-weight: 600; }
+.ig-handle { margin: 0; color: var(--muted); }
+.ig-handle strong { color: var(--forest); }

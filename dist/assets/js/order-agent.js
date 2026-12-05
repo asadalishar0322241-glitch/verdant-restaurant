@@ -4,7 +4,11 @@
    All customer text is rendered with textContent (never innerHTML). */
 (() => {
   const CFG = window.SITE_CONFIG || {};
-  if (CFG.agentMode === 'off') return;
+  if (CFG.agentMode === 'off') {
+    // The chat button is written into the page HTML; hide it (and the in-page start buttons) when the agent is off
+    document.querySelectorAll('.oa-fab, [data-open-agent]').forEach(b => b.remove());
+    return;
+  }
   const BRAND = (CFG.brand || 'Verdant') + ' Kitchen';
   const DELIVERY_FEE = 299; // cents
   const MAX_QTY = 20;
@@ -560,7 +564,7 @@
 
   /* ---------- UI ---------- */
   const scriptSrc = document.currentScript && document.currentScript.src;
-  if (scriptSrc) {
+  if (scriptSrc && !document.querySelector('link[href$="order-agent.css"]')) {
     const css = document.createElement('link');
     css.rel = 'stylesheet'; css.href = scriptSrc.replace(/js\/order-agent\.js.*$/, 'css/order-agent.css');
     css.onload = () => { const lg = document.querySelector('.oa-log'); if (lg) { lg.style.scrollBehavior = 'auto'; lg.scrollTop = lg.scrollHeight; lg.style.scrollBehavior = ''; } };
@@ -568,10 +572,14 @@
   }
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-  const fab = el('button', 'oa-fab');
-  fab.type = 'button'; fab.setAttribute('aria-haspopup', 'dialog'); fab.setAttribute('aria-controls', 'oa-panel');
-  fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6" stroke-linecap="round"/></svg>';
-  fab.appendChild(el('span', null, 'Order with AI'));
+  // The "Order with AI" button is in the page HTML so it shows at once; build it only if a page lacks it
+  let fab = document.querySelector('.oa-fab');
+  if (!fab) {
+    fab = el('button', 'oa-fab');
+    fab.type = 'button'; fab.setAttribute('aria-haspopup', 'dialog'); fab.setAttribute('aria-controls', 'oa-panel');
+    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6" stroke-linecap="round"/></svg>';
+    fab.appendChild(el('span', null, 'Order with AI'));
+  }
 
   const panel = el('section', 'oa-panel'); panel.id = 'oa-panel';
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'false'); panel.setAttribute('aria-label', 'Ordering assistant'); panel.hidden = true;
@@ -591,7 +599,8 @@
   send.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   form.append(input, send);
   panel.append(head, log, chips, form);
-  document.body.append(fab, panel);
+  if (!fab.isConnected) document.body.append(fab);
+  document.body.append(panel);
 
   const bubble = (who, text) => { const b = el('div', 'oa-msg oa-' + who, text); b.dir = 'auto'; log.appendChild(b); log.scrollTop = log.scrollHeight; };
   const renderChips = () => {
@@ -644,6 +653,12 @@
       submit(`1 × ${item.name}`);
     });
     (card.querySelector('.tags') || card.lastElementChild).appendChild(btn);
+  });
+
+  // In-page "Start your order" buttons (hidden until this script runs) always open the chat
+  document.querySelectorAll('[data-open-agent]').forEach(b => {
+    b.hidden = false;
+    b.addEventListener('click', () => setOpen(true));
   });
 
   // "Order Online" buttons open the chat when no external ordering URL is set

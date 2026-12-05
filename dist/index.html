@@ -19,11 +19,25 @@
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/photo-1504674900247-0877df9cc836-w1600.webp" imagesrcset="assets/img/photo-1504674900247-0877df9cc836-w800.webp 800w, assets/img/photo-1504674900247-0877df9cc836-w1200.webp 1200w, assets/img/photo-1504674900247-0877df9cc836-w1600.webp 1600w, assets/img/photo-1504674900247-0877df9cc836-w2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/order-agent.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header id="site-header"></header>
+<header id="site-header" class="site-header">
+  <nav class="container nav" aria-label="Main">
+    <a href="index.html" class="logo" aria-label="Verdant Kitchen home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 8c-6.5 4.2-9.5 9.3-9.5 14.2A9.5 9.5 0 0 0 20 31.7a9.5 9.5 0 0 0 9.5-9.5C29.5 17.3 26.5 12.2 20 8z" fill="currentColor"/><path d="M20 13v19M20 19l-4-3M20 24l4.5-3.5" stroke="#c8643b" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span class="logo-text">Verdant<span>.</span></span></a>
+    <ul class="nav-links"><li><a href="menu.html">Menu</a></li><li><a href="about.html">Our Story</a></li><li><a href="locations.html">Locations</a></li><li><a href="catering.html">Catering</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <div class="nav-cta">
+      <a href="catering.html" class="btn btn-outline">Catering</a>
+      <a href="index.html#order" class="btn btn-primary">Order Online</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-nav" id="mobile-nav"><ul><li><a href="menu.html">Menu</a></li><li><a href="about.html">Our Story</a></li><li><a href="locations.html">Locations</a></li><li><a href="catering.html">Catering</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <a href="index.html#order" class="btn btn-primary">Order Online <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<a href="index.html#order" class="btn btn-primary mobile-order">Order Online <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 
 <main id="main">
   <!-- HERO -->
@@ -44,9 +58,9 @@
   </section>
 
   <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
+  <!-- The loop copy of these four lines is added by main.js (hidden from screen readers) -->
+  <div class="marquee">
     <div class="marquee-track">
-      <span>Made from scratch</span><span>Seasonal ingredients</span><span>Good food for everyone</span><span>Fresh every morning</span>
       <span>Made from scratch</span><span>Seasonal ingredients</span><span>Good food for everyone</span><span>Fresh every morning</span>
     </div>
   </div>
@@ -89,16 +103,31 @@
           <div class="dish-img"><img src="assets/img/photo-1546069901-ba9599a7e63c-w900.webp" alt="Grain bowl with vegetables" loading="lazy"></div>
           <h3>Bowls</h3>
           <p>Warm grains, roasted vegetables and house sauces, built to fill you up.</p>
+          <ul class="dish-list">
+            <li><span>Harvest Bowl</span><span>$13.50</span></li>
+            <li><span>Chicken Shawarma Bowl</span><span>$14.95</span></li>
+            <li><span>Green Goddess</span><span>$12.95</span></li>
+          </ul>
         </a>
         <a href="menu.html" class="dish reveal reveal-d1">
           <div class="dish-img"><img src="assets/img/photo-1490645935967-10de6ba17061-w900.webp" alt="Fresh salads in bowls" loading="lazy"></div>
           <h3>Salads</h3>
           <p>Crisp greens, seasonal toppings and dressings made fresh every morning.</p>
+          <ul class="dish-list">
+            <li><span>Kale Caesar</span><span>$11.95</span></li>
+            <li><span>Mediterranean Crunch</span><span>$12.50</span></li>
+            <li><span>Spicy Chicken Cobb</span><span>$14.50</span></li>
+          </ul>
         </a>
         <a href="menu.html" class="dish reveal reveal-d2">
           <div class="dish-img"><img src="assets/img/photo-1467003909585-2f8a72700288-w900.webp" alt="Plated salmon with vegetables" loading="lazy"></div>
           <h3>Plates</h3>
           <p>Hearty proteins and sides for a proper sit-down meal.</p>
+          <ul class="dish-list">
+            <li><span>Roasted Salmon</span><span>$18.95</span></li>
+            <li><span>Half Roast Chicken</span><span>$17.50</span></li>
+            <li><span>Falafel Plate</span><span>$14.25</span></li>
+          </ul>
         </a>
       </div>
     </div>
@@ -112,9 +141,13 @@
         <div class="feature-body">
           <span class="eyebrow">Order ahead</span>
           <h2>Skip the line. Pick up or get it delivered.</h2>
-          <p>Order online in a few taps and we'll have it ready when you arrive.</p>
-          <!-- PLACEHOLDER: connect to the client's ordering platform in Phase 4 -->
-          <a href="#order" class="btn btn-primary">Start Your Order <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p>Tell our AI waiter what you'd like in the "Order with AI" chat, or call the kitchen. We'll have it ready when you arrive, or deliver it to your door.</p>
+          <!-- PLACEHOLDER: connect to the client's ordering platform in Phase 4 (SITE_CONFIG.orderUrl) -->
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-agent hidden>Start Your Order <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <a href="tel:+15552147788" class="btn btn-light">Call to order: (555) 214-7788</a>
+          </div>
+          <p class="order-alt">Prefer to browse first? <a href="menu.html">See the full menu with prices</a> or email <a href="mailto:hello@verdantkitchen.com">hello@verdantkitchen.com</a>.</p>
         </div>
       </div>
     </div>
@@ -151,6 +184,7 @@
           <a href="locations.html" class="link-arrow">Details &amp; directions →</a>
         </article>
       </div>
+      <p class="contact-line reveal">Questions or orders: call <a href="tel:+15552147788">(555) 214-7788</a> or email <a href="mailto:hello@verdantkitchen.com">hello@verdantkitchen.com</a></p>
     </div>
   </section>
 
@@ -182,16 +216,16 @@
           <span class="eyebrow">Follow along</span>
           <h2>Fresh from our kitchen.</h2>
         </div>
-        <!-- PLACEHOLDER: client's Instagram URL -->
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="link-arrow">@verdantkitchen</a>
+        <!-- PLACEHOLDER: link the client's Instagram profile here once known (demo site: no link) -->
+        <p class="ig-handle">Instagram: <strong>@verdantkitchen</strong> <small>(demo account)</small></p>
       </div>
       <div class="gallery reveal">
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/img/photo-1517248135467-4c7edcad34c4-w800.webp" alt="Restaurant dining room" loading="lazy"></a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/img/photo-1546069901-ba9599a7e63c-w600.webp" alt="Vegetable bowl" loading="lazy"></a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/img/photo-1565299624946-b28f40a0ae38-w600.webp" alt="Freshly baked pizza" loading="lazy"></a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/img/photo-1504674900247-0877df9cc836-w1000.webp" srcset="assets/img/photo-1504674900247-0877df9cc836-w800.webp 800w, assets/img/photo-1504674900247-0877df9cc836-w1000.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Table of shared dishes" loading="lazy"></a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/img/photo-1540189549336-e6e99c3679fe-w600.webp" alt="Colourful plated meal" loading="lazy"></a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="assets/img/photo-1467003909585-2f8a72700288-w600.webp" alt="Salmon dish" loading="lazy"></a>
+        <div class="gallery-item"><img src="assets/img/photo-1517248135467-4c7edcad34c4-w800.webp" alt="Restaurant dining room" loading="lazy"></div>
+        <div class="gallery-item"><img src="assets/img/photo-1546069901-ba9599a7e63c-w600.webp" alt="Vegetable bowl" loading="lazy"></div>
+        <div class="gallery-item"><img src="assets/img/photo-1565299624946-b28f40a0ae38-w600.webp" alt="Freshly baked pizza" loading="lazy"></div>
+        <div class="gallery-item"><img src="assets/img/photo-1504674900247-0877df9cc836-w1000.webp" srcset="assets/img/photo-1504674900247-0877df9cc836-w800.webp 800w, assets/img/photo-1504674900247-0877df9cc836-w1000.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Table of shared dishes" loading="lazy"></div>
+        <div class="gallery-item"><img src="assets/img/photo-1540189549336-e6e99c3679fe-w600.webp" alt="Colourful plated meal" loading="lazy"></div>
+        <div class="gallery-item"><img src="assets/img/photo-1467003909585-2f8a72700288-w600.webp" alt="Salmon dish" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -225,7 +259,29 @@
   </section>
 </main>
 
-<footer id="site-footer"></footer>
+<footer id="site-footer" class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo" aria-label="Verdant Kitchen home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 8c-6.5 4.2-9.5 9.3-9.5 14.2A9.5 9.5 0 0 0 20 31.7a9.5 9.5 0 0 0 9.5-9.5C29.5 17.3 26.5 12.2 20 8z" fill="currentColor"/><path d="M20 13v19M20 19l-4-3M20 24l4.5-3.5" stroke="#c8643b" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span class="logo-text">Verdant<span>.</span></span></a>
+        <p>Fresh, seasonal food made from scratch every day.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3h2v9h3v-9h2.5l.5-3h-3V7a1 1 0 0 1 1-1h2z"/></svg></a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.5 2.3 4 5 4.3"/></svg></a>
+        </div>
+      </div>
+      <div><h2 class="f-h">Explore</h2><ul><li><a href="menu.html">Menu</a></li><li><a href="about.html">Our Story</a></li><li><a href="locations.html">Locations</a></li><li><a href="catering.html">Catering</a></li></ul></div>
+      <div><h2 class="f-h">Help</h2><ul><li><a href="contact.html">Contact</a></li><li><a href="faq.html">FAQ</a></li><li><a href="index.html#order">Order Online</a></li><li><a href="orders.html">Orders Dashboard (demo)</a></li></ul></div>
+      <div><h2 class="f-h">Get in touch</h2><ul><li><a href="tel:+15552147788">(555) 214-7788</a></li><li><a href="mailto:hello@verdantkitchen.com">hello@verdantkitchen.com</a></li><li>214 Market Street, Downtown</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span class="f-year">2026</span> Verdant Kitchen. All rights reserved.</span>
+      <span>Privacy &middot; Terms</span>
+    </div>
+  </div>
+</footer>
+<button type="button" class="oa-fab" aria-haspopup="dialog" aria-controls="oa-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6" stroke-linecap="round"/></svg><span>Order with AI</span></button>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/layout.js"></script>

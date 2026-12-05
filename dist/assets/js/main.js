@@ -26,6 +26,15 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   window.addEventListener('resize', () => { if (window.innerWidth > 1024) setMenu(false); });
 
+  // Marquee: the HTML holds the lines once; add a hidden copy so the loop scrolls seamlessly
+  document.querySelectorAll('.marquee-track').forEach(track => {
+    [...track.children].forEach(c => {
+      const copy = c.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      track.appendChild(copy);
+    });
+  });
+
   // Scroll reveal
   const items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
