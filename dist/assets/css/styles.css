@@ -182,7 +182,7 @@ p { margin: 0 0 var(--space-2); }
 .site-footer a { text-decoration: none; transition: color .2s; }
 .site-footer a:hover { color: var(--white); }
 .socials { display: flex; gap: .75rem; margin-top: 1.25rem; }
-.socials a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; transition: background .25s, border-color .25s; }
+.socials a, .socials .social { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; transition: background .25s, border-color .25s; }
 .socials a:hover { background: var(--clay); border-color: var(--clay); }
 .socials svg { width: 18px; height: 18px; }
 .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: var(--space-3); font-size: .85rem; }
